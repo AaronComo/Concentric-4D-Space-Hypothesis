@@ -1,6 +1,6 @@
 # 同心四维空间假说
 
-[English](../README.md) · **简体中文**
+[English](../README.md) · **简体中文**　|　[中文论文（PDF）](../papers/The-Concentric-Four-Dimensional-Space-Hypothesis-zh.pdf) · [English paper (PDF)](../papers/The-Concentric-Four-Dimensional-Space-Hypothesis-en.pdf)
 
 [Weifeng Liu](mailto:weifeng.liu@vistazenith.com) · Vista Zenith
 
@@ -15,5 +15,3 @@
 1. **三维世界如何嵌在四维空间中？** 两个人从不同地点垂直离开同一球层，他们会朝同一个方向走吗？
 2. **同心球层为什么在局部看起来彼此平行？** 如果始终留在自己这一层，能否通过测量圆的周长推算出球层半径？
 3. **从三维世界看，四维空间呈现出什么形状？** 把各地的单位外法向量投影到观察者的三维切空间，所得图形会怎样随观测范围扩大而变化？
-
-[中文论文（PDF）](../papers/同心四维空间假说-v8-中文版.pdf) · [English paper (PDF)](../papers/The-Concentric-Four-Dimensional-Space-Hypothesis-v8.pdf)
