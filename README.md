@@ -1,6 +1,6 @@
 # The Concentric Four-Dimensional Space Hypothesis
 
-**English** · [简体中文](docs/README.zh.md)
+**English** · [简体中文](docs/README.zh.md)　|　[English paper (PDF)](papers/The-Concentric-Four-Dimensional-Space-Hypothesis-en.pdf) · [中文论文（PDF）](papers/The-Concentric-Four-Dimensional-Space-Hypothesis-zh.pdf)
 
 [Weifeng Liu](mailto:weifeng.liu@vistazenith.com) · Vista Zenith
 
@@ -10,10 +10,8 @@ To picture four-dimensional space, we often start with the familiar X, Y and Z a
 
 Imagine a family of concentric three-spheres in four-dimensional space, with our world on one of them. The paper first looks at our world from four dimensions, then returns to the perspective of someone inside it.
 
-## Three questions
+## Research Questions
 
 1. **How does a three-dimensional world sit in four-dimensional space?** If two people leave the world at different points, each moving perpendicularly outward, will they travel in the same direction?
 2. **Why do concentric layers appear parallel up close?** Can we determine the radius of our layer by measuring the circumferences of circles without ever leaving it?
 3. **What shape does four-dimensional space take from our perspective?** If we project the outward unit normals at nearby points onto our three-dimensional tangent space, what shape do their tips trace as we extend our range of observation?
-
-[English paper (PDF)](papers/The-Concentric-Four-Dimensional-Space-Hypothesis-v8.pdf) · [中文论文（PDF）](papers/同心四维空间假说-v8-中文版.pdf)
