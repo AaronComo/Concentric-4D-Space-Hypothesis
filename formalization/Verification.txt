@@ -1,0 +1,198 @@
+Concentric4D | local verification, 2026-12-29
+Lean 4.19.0 (6caaee842e94), x86_64 Linux
+Mathlib v4.19.0 (c44e0c8ee63ca166450922a373c7409c5d26b00b)
+
+Build environment
+The Git client could not validate the connection certificate. Source archives
+for the pinned revisions and precompiled Mathlib dependencies were used.
+Lake received a local package path override with --packages. The archived
+manifest uses Git URLs for standard installations. No changes to imported
+math declarations. The GitHub Actions workflow was not run on GitHub.
+
+Checks
+lake --packages=<local paths> --wfail build
+lake --packages=<local paths> env lean MainResults.lean
+lake --packages=<local paths> env python3 scripts/audit.py
+
+Main theorem signatures and direct Lean reports
+----------------------------------------------
+Concentric4D.intrinsic_formula {a : ℝ} {p q : E4} (ha : 0 < a) (hp : p ∈ layer a) (hq : q ∈ layer a) :
+  intrinsicDist a p q = a * Real.arccos (inner p q / a ^ 2)
+Concentric4D.path_lower {a l : ℝ} {p q : E4} (ha : 0 < a) (hp : p ∈ layer a) (path : PathLength a p q l) :
+  arcDist a p q ≤ l
+Concentric4D.path_attained {a : ℝ} {p q : E4} (ha : 0 < a) (hp : p ∈ layer a) (hq : q ∈ layer a) :
+  PathLength a p q (arcDist a p q)
+Concentric4D.circumference_eq {u v : E4} {a s : ℝ} (ha : 0 < a) (p : E4) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+  (h : inner u v = 0) (hs : s ∈ Set.Icc 0 (Real.pi * a)) : circumference a p u v s = 2 * Real.pi * a * Real.sin (s / a)
+Concentric4D.radius_recovery {u v : E4} {a s : ℝ} (ha : 0 < a) (p : E4) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+  (h : inner u v = 0) (hs : s ∈ Set.Ioo 0 (Real.pi * a)) :
+  circumference a p u v s / √(4 * Real.pi ^ 2 - deriv (circumference a p u v) s ^ 2) = a
+Concentric4D.radius_unique {a b s : ℝ} {p q u v u' v' : E4} {s' : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : ‖u‖ = 1)
+  (hv : ‖v‖ = 1) (h : inner u v = 0) (hs : s ∈ Set.Ioo 0 (Real.pi * a)) (hu' : ‖u'‖ = 1) (hv' : ‖v'‖ = 1)
+  (h' : inner u' v' = 0) (hs' : s' ∈ Set.Ioo 0 (Real.pi * b))
+  (hc : circumference a p u v s = circumference b q u' v' s')
+  (hd : deriv (circumference a p u v) s = deriv (circumference b q u' v') s') : a = b
+Concentric4D.circumference_remainder {a s : ℝ} {u v : E4} (ha : 0 < a) (p : E4) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+  (h : inner u v = 0) (hs : s ∈ Set.Icc 0 a) :
+  |circumference a p u v s - (2 * Real.pi * s - Real.pi * s ^ 3 / (3 * a ^ 2))| ≤ 5 * Real.pi / 48 * (s ^ 5 / a ^ 4)
+Concentric4D.parallel_limit_Ck {L D : ℝ} (hL : 0 < L) (hD : 0 < D) (k : ℕ) :
+  ∃ C, 0 ≤ C ∧ ∀ (R : ℝ), D + L + 1 ≤ R → ∀ z ∈ window L D, ‖iteratedFDeriv ℝ k (fun w => height R w - w.2) z‖ ≤ C / R
+Concentric4D.derivatives_uniform {L D : ℝ} (hL : 0 < L) (hD : 0 < D) (k : ℕ) :
+  TendstoUniformlyOn (fun R => iteratedFDeriv ℝ k fun w => height R w - w.2) (fun x => 0) Filter.atTop (window L D)
+Concentric4D.normal_uniform (L D : ℝ) : TendstoUniformlyOn chartNormal (fun x => (0, 1)) Filter.atTop (window L D)
+Concentric4D.projection_from_measurement {a s : ℝ} {p u v : E4} (ha : 0 < a) (hp : p ∈ layer a) (hu : ‖u‖ = 1)
+  (hv : ‖v‖ = 1) (h : inner u v = 0) (hpu : inner p u = 0) (hs : s ∈ Set.Icc 0 (Real.pi * a)) :
+  project (normal a p) (normal a (greatCircle a p u s)) = (circumference a p u v s / (2 * Real.pi * a)) • u ∧
+    project (normal a p) (greatCircle a p u s - p) = (circumference a p u v s / (2 * Real.pi)) • u
+Concentric4D.normal_projection_ball {a : ℝ} {p : E4} (ha : 0 < a) (hp : p ∈ layer a) {r : ℝ} (hr : 0 ≤ r) :
+  intrinsicNormals a p r = disk (normal a p) (radius a r)
+Concentric4D.radius_maximum {u v : E4} {a r : ℝ} (ha : 0 < a) (p : E4) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : inner u v = 0)
+  (hr : 0 ≤ r) :
+  IsGreatest ((fun s => circumference a p u v s / (2 * Real.pi * a)) '' Set.Icc 0 (min r (Real.pi * a))) (radius a r)
+Concentric4D.observers_congruent {a r : ℝ} {p q : E4} (ha : 0 < a) (hp : p ∈ layer a) (hq : q ∈ layer a) (hr : 0 ≤ r) :
+  ∃ U, U p = q ∧ ⇑U '' intrinsicNormals a p r = intrinsicNormals a q r
+Concentric4D.intrinsic_full_coverage_iff {a : ℝ} {p : E4} (ha : 0 < a) (hp : p ∈ layer a) {r : ℝ} (hr : 0 ≤ r) :
+  intrinsicNormals a p r = sights (normal a p) ↔ Real.pi * a / 2 ≤ r
+Concentric4D.chord_projection {a s : ℝ} {p u : E4} (ha : 0 < a) (hp : p ∈ layer a) (hu : ‖u‖ = 1) (h : inner p u = 0)
+  (hs : s ∈ Set.Ioo 0 (Real.pi * a)) :
+  let d := greatCircle a p u s - p;
+  project (normal a p) (‖d‖⁻¹ • d) = Real.cos (s / (2 * a)) • u
+Concentric4D.normal_limit (r : ℝ) : Filter.Tendsto (fun a => radius a r) Filter.atTop (nhds 0)
+Concentric4D.displacement_limit {r : ℝ} (hr : 0 ≤ r) : Filter.Tendsto (fun a => a * radius a r) Filter.atTop (nhds r)
+'Concentric4D.intrinsic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.parallel_limit_Ck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_projection_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.intrinsic_full_coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Whole-library audit
+-------------------
+Build completed successfully.
+'Concentric4D.sine_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circumference_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.displacement_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.layer_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.layer_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.layer_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.unit_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.scale_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.scale_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.gauss_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.mem_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.tangent_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.tangent_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.unit_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.split_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.spin_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.turn_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.arc_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.velocity_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circle_great' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circumference_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circumference_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circumference_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_from_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.xyz_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.pack_xyz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.pack_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.pack_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.xyz_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.xyz_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.height_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.chart_normal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.project_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.observers_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.sin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.projected_normals_eq_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.sphere_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.ball_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.full_coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.displacement_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.path_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.intrinsic_eq_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.intrinsic_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_projection_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.intrinsic_full_coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.arc_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.turn_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.angle_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.perp_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.inner_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.cos_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.norm_project_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.unit_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.turn_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.great_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.induced_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.metric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.intrinsic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.circle_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.measurement_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.radius_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.projection_from_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.chord_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.chord_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.parallel_limit_Ck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.tangent_iff_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.point_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.rigid_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.gauss_expression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.height_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.normal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concentric4D.derivatives_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | 100 public theorems checked | Classical.choice, Quot.sound, propext
+
+SHA256 of packaged inputs
+-------------------------
+87a81f1de8fc60021d2dde9d51211e9bb65f7ea4c02d442aa62e435a275f969f  .github/workflows/lean.yml
+47f2e05258d3593cfc3e6ecc72029f5fe86698aa209bcf8afef9a1236b072dc3  formalization/.gitignore
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  formalization/lean-toolchain
+70433a6615e3a9cf2f1cfa834771a038fda1eedc2455f4c49febc53807612bdb  formalization/lakefile.toml
+560f0a1956c941ffd1b03a02cbe79039f89fed7304586eb53ed3e4e11dcf0c7b  formalization/lake-manifest.json
+2f2954220bfc9f108b85d9a0683c8035fef7c02438a8af90c92dfcb5bfa0b15a  formalization/Concentric4D.lean
+6022a26d5ed2229a82cae721766b41ac7842f82ee9d7594d24072c3b29364f56  formalization/MainResults.lean
+e62de48cd6b769544e9ab7eb13efafa2d5a086d9e28d8ee76ca62f359bea2964  formalization/scripts/audit.py
+9fe161a39758f3377abd3982f70e5e0ed2f3dc075e7da1801a7ec4863d3e3772  formalization/Concentric4D/Asymptotics.lean
+02fa22a62a4c531cb1777f156bca3b7e71342c2afbf9c0a1453a82e67aafc887  formalization/Concentric4D/Basic.lean
+181e7dcbb9baa400f14ee28da9abbd872c58ae4c9387e25618f93d9a33069e24  formalization/Concentric4D/Calculus.lean
+f21dbccc838a582ad1d313b15cbb8f0fdbebb2851d61c8f3096b0554919054a3  formalization/Concentric4D/Circumference.lean
+67b8b9fc18dd68045daee9b126f8d6eeb211ade49d5fe6eafa43a28a9957662f  formalization/Concentric4D/Coordinates.lean
+ec3f663cf638d5dcc19886f65f5098c16fc7962d323a6ee863501a37c3f8bc74  formalization/Concentric4D/Coverage.lean
+8d6f926cc7a72ec86635ed389b4627b5da350916dc03b3f3835b3288e1f814de  formalization/Concentric4D/Distance.lean
+740e75fd0132e99c64da781200266ef6bdcc9983bae1306212dd1bbd64dbd9c9  formalization/Concentric4D/GreatCircle.lean
+4ab4b6339ec84ab5cf621e293170906f027378038a3cc4d425fd0c6c82dfaa89  formalization/Concentric4D/Parallel.lean
+681fea74b5d6c3cfd96e0755cae3af032fda79807cb9a64da7299eff68e02564  formalization/Concentric4D/Results.lean
+1ec5481f4bff883dc39e5c444b15d3c7d93bfc1d7c35825fe0f500ad99105692  formalization/Concentric4D/Smooth.lean
+7579d26114d1a5e026733d896eb335da7bee1693eaa62a3cabad2301c3863a80  formalization/Concentric4D/Supplement.lean
+91af9d7acd2e21c59b052ac1355a8912350b2423e7030717b6e73d10022dbbe0  formalization/Concentric4D/Uniform.lean
+6064e730966fef8e92887a08c405a3d4e1c0727fcd608a0af645ec357d3b397f  formalization/README.md
+269578774457511c08bdf72b753ec74185425f09ff80d53d1bf7da698c2907bd  formalization/README.zh.md
+94acf1986addb35a2e110bb43e29396bfba7e67a588cbc3596893f5d8c147044  formalization/TheoremIndex.md
