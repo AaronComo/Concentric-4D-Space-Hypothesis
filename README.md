@@ -15,3 +15,9 @@ Imagine a family of concentric three-spheres in four-dimensional space, with our
 1. **How does a three-dimensional world sit in four-dimensional space?** If two people leave the world at different points, each moving perpendicularly outward, will they travel in the same direction?
 2. **Why do concentric layers appear parallel up close?** Can we determine the radius of our layer by measuring the circumferences of circles without ever leaving it?
 3. **What shape does four-dimensional space take from our perspective?** If we project the outward unit normals at nearby points onto our three-dimensional tangent space, what shape do their tips trace as we extend our range of observation?
+
+## Lean 4 formalization
+
+The paper’s core geometric results have been formalized in Lean 4 and checked with Mathlib. The proofs cover intrinsic distance, the smooth local limit of concentric layers, radius recovery from circumference measurements, and the projected ball of unit normals. They also establish that the projections first cover all projected unit sightlines at one quarter of a great circle.
+
+[Lean project](formalization/) · [Main theorems](formalization/MainResults.lean) · [Independent checks](formalization/ReviewV8.lean) · [Review in Chinese](formalization/Review.zh.md)
